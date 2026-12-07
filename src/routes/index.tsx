@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CinematicIntro, Countdown, DuaSection, EventDetails, InvitationActions, InvitationLetter, OpeningScreen } from "@/components/invitation";
+import type { FilmSource } from "@/components/thread-match-cut";
 import { coupleNames, event } from "@/lib/event";
 import introVideo from "@/assets/invitation-intro.mp4.asset.json";
 
@@ -25,10 +26,10 @@ function Index() {
   const activated = useRef(false);
   const invitationRef = useRef<HTMLElement>(null);
   const [curtain, setCurtain] = useState(true);
-  const [filmReady, setFilmReady] = useState(false);
+  const [film, setFilm] = useState<FilmSource | null>(null);
   const complete = useCallback(() => setPhase("open"), []);
   const liftCurtain = useCallback(() => setCurtain(false), []);
-  const markFilmReady = useCallback(() => setFilmReady(true), []);
+  const markFilmReady = useCallback((video?: HTMLVideoElement) => setFilm({ video: video ?? null }), []);
   useEffect(() => {
     if (phase === "open") {
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -50,9 +51,9 @@ function Index() {
       <InvitationActions />
       <DuaSection />
     </main>}
-    {phase === "intro" && <CinematicIntro onComplete={complete} videoSrc={introVideo.url} onVisible={markFilmReady} />}
-    {/* The opening card stays above the film while the camera approaches it, then dissolves into it. */}
-    {(phase === "closed" || (phase === "intro" && curtain)) && <OpeningScreen onOpen={open} leaving={phase === "intro"} filmReady={filmReady} onGone={liftCurtain} />}
+    {phase === "intro" && <CinematicIntro onComplete={complete} videoSrc={introVideo.url} onVisible={markFilmReady} hold={curtain} />}
+    {/* The opening card stays above the waiting film until its gold thread has become the film's. */}
+    {(phase === "closed" || (phase === "intro" && curtain)) && <OpeningScreen onOpen={open} leaving={phase === "intro"} film={film} onGone={liftCurtain} />}
     </>
   );
 }

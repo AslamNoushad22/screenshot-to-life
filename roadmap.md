@@ -28,3 +28,8 @@
 - [x] Paper warms to the film's tone and lifts away along the sunlight angle
 - [x] Video file untouched; announcement, timing and ending unchanged
 - [x] Checked the whole sequence at phone and desktop size
+
+## Gold thread match cut
+- [x] Replace the zoom into the card with a gilt rule that becomes the film's gold thread
+- [x] Thread comes to rest exactly where it lies in the video's first frame; video starts from that frame
+- [x] Checked on phone and desktop sizes through to the invitation

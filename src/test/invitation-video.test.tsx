@@ -70,26 +70,33 @@ describe("Cinematic intro video integration", () => {
     }
   });
 
-  it("keeps the opening card over the film until the camera has reached the paper and the video is moving, then lifts it", async () => {
+  it("holds the film on its first frame under the opening card, and starts it only once the card has handed over", async () => {
     vi.useFakeTimers();
     try {
+      const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
+      const play = HTMLMediaElement.prototype.play as unknown as ReturnType<typeof vi.fn>;
       const { container } = renderHome();
       fireEvent.click(screen.getByRole("button", { name: /open invitation/i }));
-      // The video starts at once, underneath the card that is still on screen.
+      // The video is started inside the tap, underneath the card that is still on screen.
       expect(container.querySelector("video")).not.toBeNull();
-      expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
+      expect(play).toHaveBeenCalledTimes(1);
       expect(container.querySelector(".opening.is-leaving")).not.toBeNull();
 
-      await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
-      // Paper fills the screen, but the film has not started moving: hold, never show a gap.
-      expect(container.querySelector(".opening.is-dissolving")).toBeNull();
-
+      // As soon as it runs it is put back on frame one to wait for the handover.
       fireEvent.playing(container.querySelector("video")!);
-      expect(container.querySelector(".opening.is-dissolving")).not.toBeNull();
+      expect(pause).toHaveBeenCalledTimes(1);
 
-      await act(async () => { await vi.advanceTimersByTimeAsync(1300); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+      // The thread is still on its way: the card stays, the film waits. Never a gap.
+      expect(container.querySelector(".opening.is-leaving")).not.toBeNull();
+      expect(play).toHaveBeenCalledTimes(1);
+
+      // The handover finishes, then the card is taken away.
+      await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
       expect(container.querySelector(".opening")).toBeNull();
       expect(container.querySelector("video")).not.toBeNull();
+      expect(play).toHaveBeenCalledTimes(2);
     } finally {
       vi.useRealTimers();
     }
