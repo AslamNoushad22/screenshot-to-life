@@ -21,3 +21,10 @@
 - [x] Rebuild the opening screen around the card with the names and OPEN INVITATION; no Arabic.
 - [x] Replace the Arabic lines on the letter and closing dua with short English.
 - [x] Check at phone and desktop sizes, and that intro video and invitation still work.
+
+## Opening-to-video transition
+- [x] Button gives a soft champagne-gold response on press
+- [x] Camera moves in on the card until its paper fills the screen
+- [x] Paper warms to the film's tone and lifts away along the sunlight angle
+- [x] Video file untouched; announcement, timing and ending unchanged
+- [x] Checked the whole sequence at phone and desktop size

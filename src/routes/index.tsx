@@ -24,7 +24,11 @@ function Index() {
   const [phase, setPhase] = useState<"closed" | "intro" | "open">("closed");
   const activated = useRef(false);
   const invitationRef = useRef<HTMLElement>(null);
+  const [curtain, setCurtain] = useState(true);
+  const [filmReady, setFilmReady] = useState(false);
   const complete = useCallback(() => setPhase("open"), []);
+  const liftCurtain = useCallback(() => setCurtain(false), []);
+  const markFilmReady = useCallback(() => setFilmReady(true), []);
   useEffect(() => {
     if (phase === "open") {
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -36,18 +40,19 @@ function Index() {
     activated.current = true;
     setPhase(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "open" : "intro");
   }
-  if (phase === "closed") return <OpeningScreen onOpen={open} />;
   return (
     <>
-    <main className="invitation-site cinematic-arrival" ref={invitationRef} tabIndex={-1} inert={phase === "intro"} aria-hidden={phase === "intro" ? true : undefined}>
+    {phase !== "closed" && <main className="invitation-site cinematic-arrival" ref={invitationRef} tabIndex={-1} inert={phase === "intro"} aria-hidden={phase === "intro" ? true : undefined}>
       <nav className="site-nav" aria-label="Invitation sections"><a href="#invitation">INVITATION</a><a href="#celebration">CELEBRATION</a><a href="#venue">VENUE</a></nav>
       <InvitationLetter />
       <Countdown />
       <EventDetails />
       <InvitationActions />
       <DuaSection />
-    </main>
-    {phase === "intro" && <CinematicIntro onComplete={complete} videoSrc={introVideo.url} />}
+    </main>}
+    {phase === "intro" && <CinematicIntro onComplete={complete} videoSrc={introVideo.url} onVisible={markFilmReady} />}
+    {/* The opening card stays above the film while the camera approaches it, then dissolves into it. */}
+    {(phase === "closed" || (phase === "intro" && curtain)) && <OpeningScreen onOpen={open} leaving={phase === "intro"} filmReady={filmReady} onGone={liftCurtain} />}
     </>
   );
 }

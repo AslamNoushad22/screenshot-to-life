@@ -58,11 +58,53 @@ function ArchAnnouncement({ highlightRef, inkRef }: { highlightRef: RefObject<HT
   </>;
 }
 
-export function OpeningScreen({ onOpen }: { onOpen: () => void }) {
+// The move from the card into the film. The card's clear paper sits inside these fractions of
+// the card picture; the camera pushes in until that paper alone covers the screen.
+const CARD_PAPER = { centerY: 0.5275, halfWidth: 0.33, halfHeight: 0.3 };
+const APPROACH_MS = 1100;
+const DISSOLVE_MS = 1200;
+const FILM_WAIT_MS = 4500;
+
+// While `leaving`, the opening screen stays on top of the intro as the camera approaches the
+// card; once the paper fills the screen and the film is moving (`filmReady`), it dissolves away.
+export function OpeningScreen({ onOpen, leaving = false, filmReady = false, onGone }: { onOpen: () => void; leaving?: boolean; filmReady?: boolean; onGone?: () => void }) {
+  const rootRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [covered, setCovered] = useState(false);
+  const [overdue, setOverdue] = useState(false);
+  const dissolving = leaving && covered && (filmReady || overdue);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const coverTimer = window.setTimeout(() => setCovered(true), APPROACH_MS);
+    const overdueTimer = window.setTimeout(() => setOverdue(true), FILM_WAIT_MS);
+    return () => { window.clearTimeout(coverTimer); window.clearTimeout(overdueTimer); };
+  }, [leaving]);
+
+  useEffect(() => {
+    if (!dissolving) return;
+    const goneTimer = window.setTimeout(() => onGone?.(), DISSOLVE_MS);
+    return () => window.clearTimeout(goneTimer);
+  }, [dissolving, onGone]);
+
+  const handleOpen = () => {
+    const root = rootRef.current;
+    const card = cardRef.current?.getBoundingClientRect();
+    if (root && card && card.width > 0 && card.height > 0) {
+      const originX = card.left + card.width / 2;
+      const originY = card.top + card.height * CARD_PAPER.centerY;
+      const reachX = Math.max(originX, window.innerWidth - originX);
+      const reachY = Math.max(originY, window.innerHeight - originY);
+      const cover = Math.max(reachX / (card.width * CARD_PAPER.halfWidth), reachY / (card.height * CARD_PAPER.halfHeight));
+      root.style.setProperty("--approach-scale", (Math.max(cover, 1.4) * 1.25).toFixed(3));
+    }
+    onOpen();
+  };
+
   return (
-    <main className="opening">
+    <main ref={rootRef} className={`opening${leaving ? " is-leaving" : ""}${dissolving ? " is-dissolving" : ""}`} inert={leaving} aria-hidden={leaving ? true : undefined}>
       <img className="opening-background" src={damaskAsset.url} width={1536} height={1024} alt="" fetchPriority="high" />
-      <div className="opening-card">
+      <div className="opening-card" ref={cardRef}>
         <img className="opening-card-paper" src={cardAsset.url} width={1024} height={1536} alt="" fetchPriority="high" />
         <div className="opening-content">
           <div className="opening-heading">
@@ -76,16 +118,17 @@ export function OpeningScreen({ onOpen }: { onOpen: () => void }) {
             <span>{event.groom}</span>
           </h1>
           <p className="opening-date">{event.dateLabel}</p>
-          <Button variant="invitation" onClick={onOpen}>OPEN INVITATION <MoveRight aria-hidden="true" /></Button>
+          <Button variant="invitation" onClick={handleOpen}>OPEN INVITATION <MoveRight aria-hidden="true" /></Button>
         </div>
       </div>
+      <div className="opening-film" aria-hidden="true" />
     </main>
   );
 }
 
 // Supply an optimized, silent MP4 here when a genuine cinematic video is available.
 // Until then, real photographic scenes use restrained camera and lighting transitions.
-export function CinematicIntro({ onComplete, videoSrc }: { onComplete: () => void; videoSrc?: string }) {
+export function CinematicIntro({ onComplete, videoSrc, onVisible }: { onComplete: () => void; videoSrc?: string; onVisible?: () => void }) {
   const [scene, setScene] = useState<"thread" | "arch">("thread");
   const [videoFailed, setVideoFailed] = useState(false);
   const [videoStage, setVideoStage] = useState<"playing" | "holding" | "fading">("playing");
@@ -95,6 +138,11 @@ export function CinematicIntro({ onComplete, videoSrc }: { onComplete: () => voi
   const highlightRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLDivElement>(null);
   const usingVideo = Boolean(videoSrc && !videoFailed);
+
+  // Tell the opening screen it can lift: the film is moving, or the photographic fallback is up.
+  useEffect(() => {
+    if (!usingVideo) onVisible?.();
+  }, [usingVideo, onVisible]);
 
   const handleVideoEnded = () => {
     setVideoStage((current) => (current === "playing" ? "holding" : current));
@@ -228,6 +276,7 @@ export function CinematicIntro({ onComplete, videoSrc }: { onComplete: () => voi
           preload="auto"
           onPlaying={() => {
             videoStartedRef.current = true;
+            onVisible?.();
           }}
           onEnded={handleVideoEnded}
           onError={() => setVideoFailed(true)}
