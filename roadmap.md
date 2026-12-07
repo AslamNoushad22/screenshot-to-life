@@ -16,3 +16,8 @@
 - [x] Verify Arabic shaping, mobile fit and unchanged cinematic controls.
 - [x] Restore the original photographic environment with staged printed lettering and a held camera approach.
 - [x] Verify material integration, mobile framing, final arrival and Skip Intro.
+## Opening screen redesign (latest brief: damask background + one rectangular card)
+- [x] Create a full-screen ivory damask/botanical gold background picture and an ornate rectangular card picture (no arch, envelope, seal, ribbon or props).
+- [x] Rebuild the opening screen around the card with the names and OPEN INVITATION; no Arabic.
+- [x] Replace the Arabic lines on the letter and closing dua with short English.
+- [x] Check at phone and desktop sizes, and that intro video and invitation still work.

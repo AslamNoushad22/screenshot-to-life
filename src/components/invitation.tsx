@@ -3,7 +3,8 @@ import { ArrowDown, ArrowUpRight, CalendarDays, Clock3, Download, MapPin, Messag
 import { Button } from "@/components/ui/button";
 import { announcement, bismillah, coupleNames, createCalendar, dua, event, getCountdown, whatsappUrl } from "@/lib/event";
 import { ARCH_VIDEO, announcementReveal, archMatrix3d, videoBox } from "@/lib/arch-tracking";
-import openingAsset from "@/assets/royal-ivory-opening.webp.asset.json";
+import damaskAsset from "@/assets/opening-damask.webp.asset.json";
+import cardAsset from "@/assets/opening-card.webp.asset.json";
 import threadAsset from "@/assets/royal-ivory-thread.webp.asset.json";
 import archAsset from "@/assets/royal-ivory-arch.webp.asset.json";
 
@@ -21,7 +22,7 @@ function StationeryCorners() {
 function ArchComposition() {
   return <div className="arch-composition" aria-label="Arch invitation composition">
       <div className="arch-blessing">
-        <p className="arabic" lang="ar" dir="rtl">{bismillah}</p>
+        <p className="blessing-line">{bismillah}</p>
       </div>
       <div className="arch-names">
         <h2>{event.bride}</h2>
@@ -30,7 +31,7 @@ function ArchComposition() {
       </div>
       <div className="arch-venue-block"><FineDivider /><p className="arch-venue">{event.venue}<br /><span>{event.location}</span></p></div>
       <div className="arch-dua">
-        <p className="arabic" lang="ar" dir="rtl">{dua}</p>
+        <p className="blessing-line">{dua}</p>
       </div>
   </div>;
 }
@@ -60,19 +61,23 @@ function ArchAnnouncement({ highlightRef, inkRef }: { highlightRef: RefObject<HT
 export function OpeningScreen({ onOpen }: { onOpen: () => void }) {
   return (
     <main className="opening">
-      <img className="opening-background" src={openingAsset.url} width={1024} height={1536} alt="" fetchPriority="high" />
-      <div className="opening-frame" aria-hidden="true" />
-      <div className="opening-content">
-        <p className="arabic opening-bismillah" lang="ar" dir="rtl">{bismillah}</p>
-        <p className="opening-eyebrow">A Special Invitation</p>
-        <p className="opening-message">You are warmly invited to celebrate<br />a beautiful beginning.</p>
-        <FineDivider />
-        <h1 className="opening-names">
-          <span>{event.bride}</span>
-          <span className="ampersand">&amp;</span>
-          <span>{event.groom}</span>
-        </h1>
-        <Button variant="invitation" onClick={onOpen}>OPEN INVITATION <MoveRight aria-hidden="true" /></Button>
+      <img className="opening-background" src={damaskAsset.url} width={1536} height={1024} alt="" fetchPriority="high" />
+      <div className="opening-card">
+        <img className="opening-card-paper" src={cardAsset.url} width={1024} height={1536} alt="" fetchPriority="high" />
+        <div className="opening-content">
+          <div className="opening-heading">
+            <p className="opening-eyebrow">A SPECIAL INVITATION</p>
+            <p className="opening-message">You are warmly invited to celebrate<br />a beautiful beginning</p>
+          </div>
+          <FineDivider />
+          <h1 className="opening-names">
+            <span>{event.bride}</span>
+            <span className="ampersand">&amp;</span>
+            <span>{event.groom}</span>
+          </h1>
+          <p className="opening-date">{event.dateLabel}</p>
+          <Button variant="invitation" onClick={onOpen}>OPEN INVITATION <MoveRight aria-hidden="true" /></Button>
+        </div>
       </div>
     </main>
   );
@@ -253,7 +258,7 @@ export function InvitationLetter() {
     <section className="letter-section" id="invitation" aria-label="Your formal invitation">
       <article className="letter">
         <StationeryCorners />
-        <p className="arabic" lang="ar" dir="rtl">{bismillah}</p>
+        <p className="blessing-line">{bismillah}</p>
         <p className="letter-intro">With the blessings of the Almighty,<br />and with immense joy and gratitude,</p>
         <p className="families-label">Together with their families,</p>
         <div className="couple-frame">
@@ -352,5 +357,5 @@ export function InvitationActions() {
 }
 
 export function DuaSection() {
-  return <footer className="dua-section"><p className="arabic" lang="ar" dir="rtl">{dua}</p><p className="dua-translation">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p><FineDivider /><p className="closing-names">{coupleNames}</p><p className="closing-date">{event.dateLabel}</p><Button variant="link" asChild className="mt-6"><a href="#invitation" aria-label="Return to the invitation"><ArrowDown className="rotate-180" aria-hidden="true" /></a></Button></footer>;
+  return <footer className="dua-section"><p className="dua-translation">{dua}</p><FineDivider /><p className="closing-names">{coupleNames}</p><p className="closing-date">{event.dateLabel}</p><Button variant="link" asChild className="mt-6"><a href="#invitation" aria-label="Return to the invitation"><ArrowDown className="rotate-180" aria-hidden="true" /></a></Button></footer>;
 }

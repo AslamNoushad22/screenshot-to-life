@@ -37,3 +37,5 @@ use the editor.
 - Position reveal text in the original photograph's paper coordinates with multiply blending; reveal the lettering in stages before moving the shared photograph/text camera container to preserve material integration.
 - Never re-encode or composite into the intro MP4: the arch announcement is an HTML layer in the video's own pixel space, moved by measured per-frame homographies in `src/lib/arch-tracking.ts` and driven by the video clock, so it stays on the paper at any screen size. Re-measure that table if the video file ever changes.
 - Blend the announcement ink layer as a direct sibling of the `<video>` (no transformed or isolating wrapper), because `mix-blend-mode` cannot reach the footage through a stacking context.
+- Build the opening screen as one fixed 2:3 card picture over a full-bleed background picture, with all text as HTML sized in card-width units (cqw), so the printed ornament never stretches and copy stays editable and accessible.
+- Keep guest-facing blessing lines as English constants in `src/lib/event.ts`; the owner wants no Arabic script anywhere visible.

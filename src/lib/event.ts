@@ -21,8 +21,8 @@ export const announcement = {
 } as const;
 
 export const coupleNames = `${event.bride} & ${event.groom}`;
-export const bismillah = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
-export const dua = "بارَكَ اللَّهُ لَكُمَا، وَبارَكَ عَلَيْكُمَا، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ";
+export const bismillah = "In the name of Allah, the Most Gracious, the Most Merciful";
+export const dua = "May Allah bless you both, shower His blessings upon you, and unite you in goodness.";
 
 export function getCountdown(now: number) {
   const remaining = Math.max(0, Math.floor((Date.parse(event.start) - now) / 1000));
