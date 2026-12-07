@@ -1,0 +1,18 @@
+# Golden Heritage invitation
+- [x] Inspect confirmed brief and create optimized photographic assets.
+- [x] Implement opening, skippable cinematic sequence and complete formal letter.
+- [x] Implement accurate countdown, event details, directions, calendar and sharing.
+- [x] Verify complete flow, mobile sizes, reduced motion, fallbacks and event rules.
+- [x] Apply Royal Ivory tokens, typography and bespoke stationery details throughout.
+- [x] Reinterpret opening and cinematic photography in the approved ivory palette.
+- [x] Verify preserved interactions and layouts at 360, 375, 390, 414px and desktop.
+- [x] Reveal matching physical stationery inside the arch and move seamlessly into the HTML letter.
+- [x] Verify cinematic arrival, Skip Intro and mobile/desktop layouts.
+- [x] Replace the rejected detached cover with a full-height photographic paper arch and directly integrated typography.
+- [x] Verify readable composition, continuous camera movement and preserved controls.
+- [x] Simplify arch content to names and venue and apply the approved calligraphic/editorial font system.
+- [x] Verify loaded fonts, readable layouts and preserved cinematic arrival.
+- [x] Restore Bismillah, translations and dua with a balanced arch composition and richer name ink.
+- [x] Verify Arabic shaping, mobile fit and unchanged cinematic controls.
+- [x] Restore the original photographic environment with staged printed lettering and a held camera approach.
+- [x] Verify material integration, mobile framing, final arrival and Skip Intro.

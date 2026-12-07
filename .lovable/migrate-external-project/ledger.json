@@ -1,0 +1,10 @@
+[
+  {"capability":"code","source":"Lovable TanStack Start export (code archive)","outcome":"migrate","status":"verified","next_action":""},
+  {"capability":"media assets","source":"4 WebP + 1 MP4 asset pointers bound to the source project's asset storage","outcome":"re-upload to this project's asset storage","status":"verified","next_action":""},
+  {"capability":"schema","source":"none detected","outcome":"not applicable","status":"verified","next_action":""},
+  {"capability":"records","source":"none detected","outcome":"not applicable","status":"verified","next_action":""},
+  {"capability":"auth identities and authorization","source":"none detected","outcome":"not applicable","status":"verified","next_action":""},
+  {"capability":"external providers, secrets, public endpoints, webhooks, schedules","source":"none detected (no env vars, no server routes)","outcome":"not applicable","status":"verified","next_action":""},
+  {"capability":"cutover","source":"no external callers","outcome":"not applicable","status":"verified","next_action":""},
+  {"capability":"verification","source":"","outcome":"build, tests, browser check","status":"verified","next_action":""}
+]
